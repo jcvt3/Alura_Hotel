@@ -146,6 +146,35 @@ public class MenuUsuario extends JFrame {
 		lblBusquedaDeReservas.setForeground(Color.WHITE);
 		lblBusquedaDeReservas.setFont(new Font("Roboto", Font.PLAIN, 18));
 		btnBusqueda.add(lblBusquedaDeReservas);
+
+		JPanel btnPedidos = new JPanel();
+		btnPedidos.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseEntered(MouseEvent e) {
+				btnPedidos.setBackground(new Color(118, 187, 223));
+			}
+			@Override
+			public void mouseExited(MouseEvent e) {
+				btnPedidos.setBackground(new Color(12, 138, 199));
+			}
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				PedidosView pedidosView = new PedidosView();
+				pedidosView.setVisible(true);
+				dispose();
+			}
+		});
+		btnPedidos.setLayout(null);
+		btnPedidos.setBackground(new Color(12, 138, 199));
+		btnPedidos.setBounds(0, 369, 257, 56);
+		panelMenu.add(btnPedidos);
+
+		JLabel lblPedidos = new JLabel("Pedidos");
+		lblPedidos.setHorizontalAlignment(SwingConstants.LEFT);
+		lblPedidos.setForeground(Color.WHITE);
+		lblPedidos.setFont(new Font("Roboto", Font.PLAIN, 18));
+		lblPedidos.setBounds(27, 11, 200, 34);
+		btnPedidos.add(lblPedidos);
 		
 		JSeparator separator = new JSeparator();
 		separator.setBounds(26, 219, 201, 2);
